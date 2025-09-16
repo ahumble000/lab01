@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahmad Humble - Full Stack Developer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #ff4757, #ff3838, #ff4757);
+            background-size: 200% 100%;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 71, 87, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.1); opacity: 0.3; }
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            font-weight: 200;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, #ff4757, #ff6b7a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header h2 {
+            font-size: 1.3rem;
+            font-weight: 300;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            color: #ff6b7a;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            background: rgba(255, 71, 87, 0.1);
+            padding: 10px 15px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 107, 122, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 71, 87, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .main-content {
+            padding: 50px 40px;
+            background: #fafafa;
+        }
+
+        .section {
+            margin-bottom: 45px;
+        }
+
+        .section h3 {
+            color: #1a1a1a;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #ff4757;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #ff4757, #ff6b7a);
+            border-radius: 2px;
+        }
+
+        .experience-item, .project-item {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            border-left: 5px solid #ff4757;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .experience-item::before, .project-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 71, 87, 0.02) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .experience-item:hover, .project-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 71, 87, 0.15);
+        }
+
+        .job-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+
+        .company {
+            color: #ff4757;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        .duration {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+            background: #f8f9fa;
+            padding: 5px 12px;
+            border-radius: 15px;
+            display: inline-block;
+        }
+
+        .description {
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-category {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #ff4757;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 71, 87, 0.02) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 71, 87, 0.15);
+        }
+
+        .skill-category h4 {
+            color: #1a1a1a;
+            margin-bottom: 18px;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, #ff4757, #ff6b7a);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: default;
+        }
+
+        .skill-tag:hover {
+            background: linear-gradient(135deg, #ff3838, #ff4757);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+        }
+
+        .summary {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 5px solid #ff4757;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #444;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 71, 87, 0.02) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 20px;
+                border-radius: 15px;
+            }
+            
+            .header {
+                padding: 40px 20px;
+            }
+            
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .contact-info {
+                gap: 20px;
+            }
+            
+            .contact-item {
+                padding: 8px 12px;
+                font-size: 0.9rem;
+            }
+            
+            .main-content {
+                padding: 40px 20px;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section h3 {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* Additional beautiful effects */
+        .experience-item .description {
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-item .description {
+            position: relative;
+            z-index: 1;
+        }
+
+        .container {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Ahmad Humble</h1>
+            <h2>Full Stack Developer</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>📧</span>
+                    <span>ahumble882@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <span>📱</span>
+                    <span>03286888900</span>
+                </div>
+                <div class="contact-item">
+                    <span>🌐</span>
+                    <span>github.com/ahumble000</span>
+                </div>
+                <div class="contact-item">
+                    <span>📍</span>
+                    <span>Remote / Available</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="section">
+                <h3>Professional Summary</h3>
+                <div class="summary">
+                    Passionate Full Stack Developer with 3 years of experience specializing in building scalable web applications, MVPs, and SaaS products. Expert in React ecosystem, modern backend technologies, and DevOps practices. Proven track record of developing production-ready applications including food delivery platforms and CRM systems. Strong focus on creating innovative solutions for startups and enterprise clients.
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Professional Experience</h3>
+                
+                <div class="experience-item">
+                    <div class="job-title">Full Stack Developer</div>
+                    <div class="company">Saasify Lab</div>
+                    <div class="duration">2022 - Present (3 years)</div>
+                    <div class="description">
+                        • Developed and maintained multiple SaaS products and CRM systems serving hundreds of users<br>
+                        • Led the development of a food delivery application used by restaurants with real-time order tracking<br>
+                        • Built scalable MVPs using React, Next.js, and modern backend technologies<br>
+                        • Implemented CI/CD pipelines reducing deployment time by 60%<br>
+                        • Collaborated with cross-functional teams to deliver products on time and within budget<br>
+                        • Optimized application performance resulting in 40% faster load times
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Key Projects</h3>
+                
+                <div class="project-item">
+                    <div class="job-title">Food Delivery Platform</div>
+                    <div class="company">Restaurant Management System</div>
+                    <div class="description">
+                        Developed a comprehensive food delivery application with real-time order tracking, payment integration, and restaurant management dashboard. Built with React, Next.js, Express.js, and PostgreSQL. Features include user authentication, order management, real-time notifications, and analytics dashboard.
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="job-title">CRM & SaaS Solutions</div>
+                    <div class="company">Multiple Client Projects</div>
+                    <div class="description">
+                        Created various CRM systems and SaaS products for different industries. Implemented features like customer management, automated workflows, reporting dashboards, and third-party integrations. Utilized modern tech stack including React, Next.js, Prisma, and cloud services.
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Technical Skills</h3>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h4>Frontend Development</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">Next.js</span>
+                            <span class="skill-tag">Tailwind CSS</span>
+                            <span class="skill-tag">TypeScript</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">HTML5</span>
+                            <span class="skill-tag">CSS3</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>Backend Development</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Node.js</span>
+                            <span class="skill-tag">Express.js</span>
+                            <span class="skill-tag">Prisma</span>
+                            <span class="skill-tag">REST APIs</span>
+                            <span class="skill-tag">GraphQL</span>
+                            <span class="skill-tag">Microservices</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>Databases</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">PostgreSQL</span>
+                            <span class="skill-tag">MongoDB</span>
+                            <span class="skill-tag">MySQL</span>
+                            <span class="skill-tag">Redis</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>DevOps & Tools</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Git</span>
+                            <span class="skill-tag">GitHub</span>
+                            <span class="skill-tag">CI/CD</span>
+                            <span class="skill-tag">Docker</span>
+                            <span class="skill-tag">AWS</span>
+                            <span class="skill-tag">Vercel</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>Testing & Quality</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Jest</span>
+                            <span class="skill-tag">Testing Library</span>
+                            <span class="skill-tag">Cypress</span>
+                            <span class="skill-tag">Unit Testing</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>Specializations</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">SaaS Development</span>
+                            <span class="skill-tag">MVP Development</span>
+                            <span class="skill-tag">CRM Systems</span>
+                            <span class="skill-tag">E-commerce</span>
+                            <span class="skill-tag">Real-time Apps</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Key Achievements</h3>
+                <div class="summary">
+                    • Successfully delivered 5+ SaaS products and MVPs to production<br>
+                    • Built a food delivery platform serving many restaurants crossed 1000+ daily orders<br>
+                    • Implemented automated CI/CD pipelines improving deployment efficiency by 60%<br>
+                    • Reduced application load times by 40% through performance optimization<br>
+                    • Mentored junior developers and contributed to team best practices<br>
+                    • Maintained 99.9% uptime for critical production applications
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
